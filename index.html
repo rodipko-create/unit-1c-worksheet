@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oxford EAP B2 | Unit 1C — Starting the Process</title>
+<style>
+:root{
+  --ink:#1d2935;--muted:#647382;--teal:#168f91;--teal-dark:#0d7074;
+  --teal-pale:#e8f5f4;--paper:#ffffff;--bg:#f2f5f6;--line:#dce5e8;
+  --gold:#f2bd58;--green:#237a50;--red:#b64b4b;--shadow:0 12px 32px rgba(23,45,55,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{background:#152b35;color:#fff;padding:18px 24px}
+.top-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#9ed5d2;font-weight:800}
+.top-title{font-size:20px;font-weight:750;margin-top:3px}
+.timerbox{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:9px 13px;border-radius:12px;white-space:nowrap}
+.timer{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.timer small{display:block;font-size:10px;color:#c8d9dd;text-transform:uppercase;letter-spacing:.1em}
+.shell{max-width:1180px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}
+.sidebar{align-self:start;position:sticky;top:16px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}
+.side-label{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:2px 0 10px}
+.progress-track{height:8px;background:#e8eeee;border-radius:20px;overflow:hidden;margin:8px 0 6px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#168f91,#67c4b8);transition:width .25s}
+.progress-caption{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:15px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:10px;color:#52616d;font-size:13px;display:flex;gap:9px;align-items:center}
+.nav button:hover{background:#f1f7f7}
+.nav button.active{background:var(--teal-pale);color:var(--teal-dark);font-weight:750}
+.nav .num{width:23px;height:23px;border-radius:7px;background:#edf1f2;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.nav button.active .num{background:var(--teal);color:#fff}
+.side-note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.main{min-width:0}
+.intro,.task-card,.finish{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.intro{padding:25px 28px;margin-bottom:18px}
+.kicker{color:var(--teal-dark);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.13em}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.12;margin:7px 0 10px;letter-spacing:-.035em}
+h2{font-size:25px;line-height:1.2;margin:6px 0 8px;letter-spacing:-.025em}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:8px 0}
+.lead{color:#52616d;max-width:780px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.pill{background:#f0f5f5;border:1px solid #e0ebeb;border-radius:30px;padding:5px 10px;font-size:12px;color:#52616d}
+.task-card{padding:26px 28px;display:none}
+.task-card.active{display:block;animation:appear .18s ease-out}
+@keyframes appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.task-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:17px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.task-number{font-size:12px;color:var(--teal-dark);font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.task-meta{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:11px;padding:5px 9px;border-radius:20px;background:#edf5f4;color:#176e70;font-weight:750}
+.tag.time{background:#fff5df;color:#825a12}
+.task-clock{font-size:12px;color:var(--muted);margin-top:7px}
+.instruction{background:#f5f8f8;border-left:3px solid var(--teal);padding:12px 15px;border-radius:0 10px 10px 0;color:#465660;margin:14px 0 18px}
+.question{border:1px solid var(--line);border-radius:13px;padding:15px;margin:13px 0;background:#fff}
+.question strong.qtitle{display:block;margin-bottom:8px}
+.options{display:grid;gap:7px;margin-top:9px}
+.option{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid #e4ebed;border-radius:9px;cursor:pointer}
+.option:hover{background:#f8fbfb}
+.option input{margin-top:4px;accent-color:var(--teal)}
+label.field-label{display:block;font-size:13px;font-weight:750;margin:13px 0 5px}
+input[type=text],textarea,select{width:100%;border:1px solid #cedadd;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);outline:none}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(22,143,145,.12)}
+textarea{min-height:82px;resize:vertical}
+textarea.small{min-height:58px}
+.feedback{display:none;margin-top:8px;padding:9px 11px;border-radius:9px;font-size:13px}
+.feedback.show{display:block}
+.feedback.correct{background:#eaf6ef;color:#1c6843}
+.feedback.incorrect{background:#fff0ef;color:#9b3939}
+.feedback.neutral{background:#edf5f8;color:#365b70}
+.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:750;font-size:13px}
+.btn.primary{background:var(--teal);color:white}
+.btn.primary:hover{background:var(--teal-dark)}
+.btn.secondary{background:#edf2f3;color:#40515b}
+.btn.ghost{background:transparent;color:var(--teal-dark);border:1px solid #b9d8d6}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.nav-actions{display:flex;justify-content:space-between;gap:10px;margin-top:25px;padding-top:17px;border-top:1px solid var(--line)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f1f7f7;color:#33515b;font-size:12px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.word{background:#eef5f5;border:1px solid #dce9e8;padding:6px 10px;border-radius:30px;font-size:13px}
+.model{display:none;background:#f5f8f8;border:1px dashed #a9c9c7;border-radius:10px;padding:12px;margin-top:9px;font-size:13px}
+.model.show{display:block}
+.match-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,1.2fr);gap:9px;align-items:center}
+.match-grid .term{font-weight:750;font-size:13px}
+.checklist{display:grid;gap:9px}
+.checkline{display:flex;align-items:flex-start;gap:9px}
+.checkline input{margin-top:5px;accent-color:var(--teal)}
+.example-box{background:#fbf8f0;border:1px solid #f0e5c9;padding:13px;border-radius:10px;margin:12px 0}
+.finish{display:none;padding:28px}
+.finish.show{display:block}
+.finish h2{color:var(--teal-dark)}
+.hidden{display:none!important}
+.small-muted{font-size:12px;color:var(--muted)}
+.footer-note{font-size:11px;color:var(--muted);margin-top:14px}
+@media(max-width:850px){
+ .shell{grid-template-columns:1fr;margin:14px auto}
+ .sidebar{position:static}
+ .nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .nav button{font-size:11px;padding:7px}
+ .side-note{display:none}
+}
+@media(max-width:560px){
+ .topbar{padding:14px}
+ .top-inner{align-items:flex-start;flex-direction:column}
+ .timerbox{width:100%;justify-content:space-between}
+ .shell{padding:0 10px;gap:12px}
+ .intro,.task-card,.finish{padding:19px 17px;border-radius:15px}
+ .nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .task-head{display:block}
+ .task-meta{justify-content:flex-start;margin-top:10px}
+ .match-grid{grid-template-columns:1fr;gap:4px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="top-inner">
+  <div><div class="brand">Oxford EAP B2 · Unit 1C</div><div class="top-title">Writing: Starting the Process</div></div>
+  <div class="timerbox"><div><small>Lesson countdown</small><div class="timer" id="totalTimer">90:00</div></div><div class="btn-row" style="margin:0"><button class="btn primary" id="timerToggle">Start</button><button class="btn secondary" id="timerReset">Reset</button></div></div>
+ </div>
+</header>
+<div class="shell">
+<aside class="sidebar">
+ <div class="side-label">Your progress</div>
+ <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+ <div class="progress-caption"><span id="progressText">0 of 9 tasks</span><span id="progressPercent">0%</span></div>
+ <div class="side-label">Lesson sections</div>
+ <nav class="nav" id="taskNav">
+  <button class="active" data-go="0"><span class="num">1</span> Thinking about writing</button>
+  <button data-go="1"><span class="num">2</span> Understanding essay titles</button>
+  <button data-go="2"><span class="num">3</span> Instruction verbs</button>
+  <button data-go="3"><span class="num">4</span> Differentiating verbs</button>
+  <button data-go="4"><span class="num">5</span> Generating ideas</button>
+  <button data-go="5"><span class="num">6</span> Simple plans</button>
+  <button data-go="6"><span class="num">7</span> Paraphrasing</button>
+  <button data-go="7"><span class="num">8</span> Your own plan</button>
+  <button data-go="8"><span class="num">9</span> Evaluating your plan</button>
+ </nav>
+ <div class="side-note">Work through the tasks in order. Your written answers are saved in this browser on this device.</div>
+</aside>
+<main class="main">
+<section class="intro" id="intro">
+ <div class="kicker">90-minute interactive worksheet</div>
+ <h1>Starting the Process</h1>
+ <p class="lead">This lesson focuses on the language used in academic writing tasks. You will practise understanding essay titles, generating ideas, organizing them into simple plans, paraphrasing and evaluating your work.</p>
+ <div class="pills"><span class="pill">Level: B2</span><span class="pill">9 tasks · 90 minutes</span><span class="pill">Individual / pair / group work</span><span class="pill">Immediate feedback</span></div>
+ <div class="instruction"><strong>How to use this worksheet:</strong> Start the lesson timer, complete each task, and use the navigation buttons to move between sections. Closed questions give immediate feedback. Open answers include examples or self-assessment criteria.</div>
+ <p class="small-muted">Main aim: develop the ability to understand academic writing tasks and create clear, logical plans for academic essays.</p>
+ <button class="btn primary" id="beginBtn">Begin the lesson →</button>
+</section>
+
+<section class="task-card active" data-task="0">
+ <div class="task-head"><div><div class="task-number">Task 1 · Self-assessment</div><h2>Thinking about your writing</h2><div class="task-clock">Suggested time: 5 minutes</div></div><div class="task-meta"><span class="tag">Bloom: Evaluate</span><span class="tag time">5 min</span></div></div>
+ <p>Think about your ability to write in English. How good are you at the following aspects of writing?</p>
+ <div class="table-wrap"><table><thead><tr><th>Writing skill</th><th>Your level</th></tr></thead><tbody id="selfAssessRows"></tbody></table></div>
+ <label class="field-label">Choose three skills you would like to improve.</label>
+ <div class="checklist" id="improveSkills"></div>
+ <label class="field-label" for="selfReason">Why did you choose these skills?</label><textarea id="selfReason" data-save placeholder="I would like to improve... because..."></textarea>
+ <div class="instruction">Pair / group option: compare your choices with a partner and give reasons for your answers.</div>
+ <div class="nav-actions"><span></span><button class="btn primary next">Next task →</button></div>
+</section>
+
+<section class="task-card" data-task="1">
+ <div class="task-head"><div><div class="task-number">Task 2 · Understanding essay titles</div><h2>Read the task carefully</h2><div class="task-clock">Suggested time: 10 minutes</div></div><div class="task-meta"><span class="tag">Bloom: Understand</span><span class="tag time">10 min</span></div></div>
+ <div class="example-box"><strong>Essay title</strong><br><em>Outline the main benefits of university education in the modern world.</em></div>
+ <p>Choose the best answer for each question.</p>
+ <div id="task2quiz"></div>
+ <h3>Make your own checklist</h3>
+ <p>Write questions that can help you understand this essay title:</p>
+ <div class="example-box"><em>Summarize the arguments for studying abroad in another language.</em></div>
+ <label class="field-label" for="checklistAnswer">My checklist</label><textarea id="checklistAnswer" data-save placeholder="What does the instruction verb mean? What exactly is the topic? ..."></textarea>
+ <button class="btn ghost" data-model="checklistModel">Show a sample checklist</button>
+ <div class="model" id="checklistModel">Possible questions: What does <em>summarize</em> ask me to do? What arguments should I include? Does the title ask for arguments for or against studying abroad? What does “in another language” refer to? What is the main focus of the task?</div>
+ <div class="nav-actions"><button class="btn secondary prev">← Previous</button><button class="btn primary next">Next task →</button></div>
+</section>
+
+<section class="task-card" data-task="2">
+ <div class="task-head"><div><div class="task-number">Task 3 · Academic language</div><h2>Understanding verbs in essay titles</h2><div class="task-clock">Suggested time: 12 minutes</div></div><div class="task-meta"><span class="tag">Bloom: Remember · Understand</span><span class="tag time">12 min</span></div></div>
+ <p>Writing tasks usually include an instruction verb. It tells you how to organize your writing. Match each verb with its meaning.</p>
+ <div class="table-wrap"><table><thead><tr><th>Verb</th><th>Meaning</th></tr></thead><tbody>
+ <tr><td><strong>Outline</strong></td><td>Communicate the main points of something in order, without considerable detail.</td></tr>
+ <tr><td><strong>Discuss</strong></td><td>Examine or explain an idea in detail, giving explanations, examples or reasons to support your points.</td></tr>
+ <tr><td><strong>Explore</strong></td><td>Look at concepts, research or information to see what you can find or to prove an idea.</td></tr>
+ <tr><td><strong>Compare and contrast</strong></td><td>Put ideas, concepts or information side by side and look at similarities and differences.</td></tr>
+ <tr><td><strong>Explain</strong></td><td>Give full information about something so that it is clear.</td></tr>
+ <tr><td><strong>Classify</strong></td><td>Organize information or items into groups according to common or different features.</td></tr>
+ <tr><td><strong>Examine</strong></td><td>Look at something closely, give arguments for and against it, and state your conclusion.</td></tr>
+ <tr><td><strong>Summarize</strong></td><td>Give only the main points of a concept, idea or principle.</td></tr>
+ </tbody></table></div>
+ <h3>Check your understanding</h3>
+ <p>Select the correct meaning for each verb. Your answer is checked as soon as you choose.</p>
+ <div id="verbMatch"></div>
+ <h3>Think about the verbs</h3>
+ <label class="field-label" for="verbKnowledge">Which verbs ask you to show your knowledge or understanding of the subject?</label><textarea id="verbKnowledge" class="small" data-save></textarea>
+ <button class="btn ghost" data-model="verbKnowledgeModel">Show a possible answer</button><div class="model" id="verbKnowledgeModel">Possible answer: <em>Outline</em> and <em>Summarize</em> focus on presenting the main information. <em>Explain</em> asks you to make information clear. The exact choice depends on the essay title.</div>
+ <label class="field-label" for="verbAnalysis">Which verbs ask you to analyse or evaluate the subject?</label><textarea id="verbAnalysis" class="small" data-save></textarea>
+ <button class="btn ghost" data-model="verbAnalysisModel">Show a possible answer</button><div class="model" id="verbAnalysisModel">Possible answer: <em>Discuss, Explore, Compare and contrast</em> and <em>Examine</em> require closer analysis. <em>Classify</em> requires you to analyse features before grouping information.</div>
+ <div class="nav-actions"><button class="btn secondary prev">← Previous</button><button class="btn primary next">Next task →</button></div>
+</section>
+
+<section class="task-card" data-task="3">
+ <div class="task-head"><div><div class="task-number">Task 4 · Analysing essay titles</div><h2>Differentiating between verbs</h2><div class="task-clock">Suggested time: 10 minutes</div></div><div class="task-meta"><span class="tag">Bloom: Analyse</span><span class="tag time">10 min</span></div></div>
+ <p>Look at the two essay titles. The topic is the same, but the instruction verbs are different.</p>
+ <div class="example-box"><strong>Title A:</strong> <em>Outline the advantages of business education for the economy of your country.</em><br><br><strong>Title B:</strong> <em>Discuss the advantages of business education for the economy of your country.</em></div>
+ <p><strong>Key difference:</strong> Title A asks you to list the main advantages in order without giving much detail. Title B asks for a detailed examination, with explanations, examples and reasons.</p>
+ <label class="field-label" for="outlineDiscuss">Explain the difference in your own words.</label><textarea id="outlineDiscuss" data-save></textarea>
+ <button class="btn ghost" data-model="outlineDiscussModel">Show a possible answer</button><div class="model" id="outlineDiscussModel">Possible answer: <em>Outline</em> requires the main points in a clear order. <em>Discuss</em> requires more detail and supporting explanations, examples or reasons.</div>
+ <h3>Compare four pairs of instruction verbs</h3>
+ <div id="pairQuiz"></div>
+ <div class="nav-actions"><button class="btn secondary prev">← Previous</button><button class="btn primary next">Next task →</button></div>
+</section>
+
+<section class="task-card" data-task="4">
+ <div class="task-head"><div><div class="task-number">Task 5 · Generating ideas</div><h2>Generating ideas for writing tasks</h2><div class="task-clock">Suggested time: 13 minutes</div></div><div class="task-meta"><span class="tag">Bloom: Apply · Create</span><span class="tag time">13 min</span></div></div>
+ <p>The unit presents four methods of generating ideas. Read the descriptions and then practise using them.</p>
+ <div class="question"><strong>1. Brainstorming</strong><p>Write the topic in the centre of a piece of paper and write down as many related ideas as you can. Do not exclude any ideas, positive or negative.</p></div>
+ <div class="question"><strong>2. Key words and phrases</strong><p>Make a list of nouns or brief phrases that you associate with the topic.</p></div>
+ <div class="question"><strong>3. Using text-based sources</strong><p>Use online articles or information from newspapers and magazines to help generate ideas.</p></div>
+ <div class="question"><strong>4. Using visual information</strong><p>Research images, video clips or data online or in the media associated with the topic, and note key ideas or information.</p></div>
+ <h3>Practice 1: Studying a foreign language</h3>
+ <div class="example-box"><strong>Essay title:</strong> <em>Describe the advantages of studying a foreign language.</em></div>
+ <p>Choose a method you would use first.</p>
+ <div class="options" id="methodOptions">
+  <label class="option"><input type="radio" name="ideaMethod" value="Brainstorming"> Brainstorming</label>
+  <label class="option"><input type="radio" name="ideaMethod" value="Key words and phrases"> Key words and phrases</label>
+  <label class="option"><input type="radio" name="ideaMethod" value="Using text-based sources"> Using text-based sources</label>
+  <label class="option"><input type="radio" name="ideaMethod" value="Using visual information"> Using visual information</label>
+ </div>
+ <div class="feedback" id="methodFeedback"></div>
+ <div class="wordbank"><span class="word">culture</span><span class="word">other countries</span><span class="word">job</span><span class="word">friends</span><span class="word">travel</span><span class="word">career</span><span class="word">new ideas</span><span class="word">new places</span><span class="word">education for life</span></div>
+ <label class="field-label" for="foreignIdeas">Write at least five ideas about the advantages of studying a foreign language.</label><textarea id="foreignIdeas" data-save placeholder="1. It can help people...&#10;2. ..."></textarea>
+ <h3>Practice 2: Travelling abroad</h3>
+ <div class="example-box"><strong>Essay title:</strong> <em>Describe the benefits of travelling abroad.</em></div>
+ <label class="field-label" for="travelIdeas">Use brainstorming or key words and phrases. Write your ideas here.</label><textarea id="travelIdeas" data-save></textarea>
+ <div class="nav-actions"><button class="btn secondary prev">← Previous</button><button class="btn primary next">Next task →</button></div>
+</section>
+
+<section class="task-card" data-task="5">
+ <div class="task-head"><div><div class="task-number">Task 6 · Organizing ideas</div><h2>Creating simple plans for writing tasks</h2><div class="task-clock">Suggested time: 12 minutes</div></div><div class="task-meta"><span class="tag">Bloom: Apply · Analyse</span><span class="tag time">12 min</span></div></div>
+ <h3>Part 1: Match the essay titles with plans A–C</h3>
+ <p>Choose the plan that best matches each essay title.</p>
+ <div class="question"><strong>Plan A</strong><p>potential earnings · influence of friends · parental influence</p><strong>Plan B</strong><p>being cut off · fewer opportunities · more expensive</p><strong>Plan C</strong><p>work more quickly · access to knowledge · connected to the world</p></div>
+ <div id="planMatch"></div>
+ <h3>Part 2: Create a simple plan</h3>
+ <p>Choose one of the essay titles and write three relevant ideas.</p>
+ <div class="options">
+  <label class="option"><input type="radio" name="ownPlanTitle" value="Discuss the advantages and disadvantages of private education versus state-funded education."> Discuss the advantages and disadvantages of private education versus state-funded education.</label>
+  <label class="option"><input type="radio" name="ownPlanTitle" value="Outline the role of technology in the education of pre-school age children."> Outline the role of technology in the education of pre-school age children.</label>
+ </div>
+ <label class="field-label" for="planIdea1">Main idea 1</label><input type="text" id="planIdea1" data-save>
+ <label class="field-label" for="planIdea2">Main idea 2</label><input type="text" id="planIdea2" data-save>
+ <label class="field-label" for="planIdea3">Main idea 3</label><input type="text" id="planIdea3" data-save>
+ <label class="field-label" for="planExplain">How do these ideas answer the essay title?</label><textarea id="planExplain" data-save></textarea>
+ <button class="btn ghost" data-model="planCreateModel">Show an example of a simple plan</button><div class="model" id="planCreateModel">Example for “Outline the role of technology in the education of pre-school age children”: (1) access to educational games and materials; (2) opportunities to practise basic skills; (3) the importance of choosing age-appropriate screen activities. Your own ideas may be different if they are relevant to the title.</div>
+ <div class="nav-actions"><button class="btn secondary prev">← Previous</button><button class="btn primary next">Next task →</button></div>
+</section>
+
+<section class="task-card" data-task="6">
+ <div class="task-head"><div><div class="task-number">Task 7 · Academic language</div><h2>Introducing paraphrasing in writing</h2><div class="task-clock">Suggested time: 8 minutes</div></div><div class="task-meta"><span class="tag">Bloom: Apply</span><span class="tag time">8 min</span></div></div>
+ <p>Paraphrasing means expressing what you or someone else has said or written using different words.</p>
+ <p>It helps you to:</p>
+ <ul><li>avoid repeating yourself;</li><li>avoid quoting someone else's words exactly;</li><li>develop your vocabulary;</li><li>develop your own voice in writing.</li></ul>
+ <div class="example-box"><strong>Original sentence:</strong> “Visual learners struggle where there is an emphasis on giving information orally.”<br><br><strong>Paraphrase:</strong> “People who learn by visualizing have difficulty learning through communication with a verbal focus.”</div>
+ <h3>Practise paraphrasing</h3>
+ <p>Rewrite each phrase using different words. There may be several correct answers. Use “Show an example” to compare your answer.</p>
+ <div id="paraphraseItems"></div>
+ <div class="nav-actions"><button class="btn secondary prev">← Previous</button><button class="btn primary next">Next task →</button></div>
+</section>
+
+<section class="task-card" data-task="7">
+ <div class="task-head"><div><div class="task-number">Task 8 · Independent writing preparation</div><h2>Creating your own plan</h2><div class="task-clock">Suggested time: 12 minutes</div></div><div class="task-meta"><span class="tag">Bloom: Create</span><span class="tag time">12 min</span></div></div>
+ <p>Choose an essay title from this unit or create a title related to your area of study. Generate at least three ideas and organize them into a simple plan.</p>
+ <label class="field-label" for="finalTitle">My essay title</label>
+ <select id="finalTitle" data-save>
+  <option value="">Choose a title or write your own below</option>
+  <option>Describe the advantages of studying a foreign language.</option>
+  <option>Describe the benefits of travelling abroad.</option>
+  <option>Discuss the advantages and disadvantages of private education versus state-funded education.</option>
+  <option>Outline the role of technology in the education of pre-school age children.</option>
+  <option>Summarize the benefits of being able to use a computer.</option>
+  <option>Outline the factors which make young people choose a particular career.</option>
+  <option>Describe the disadvantages of not having access to the internet.</option>
+ </select>
+ <label class="field-label" for="customTitle">Or write your own title related to your area of study</label><input type="text" id="customTitle" data-save>
+ <label class="field-label" for="finalFocus">What is the main focus of the task?</label><textarea id="finalFocus" class="small" data-save></textarea>
+ <label class="field-label" for="finalIdea1">Idea 1</label><input type="text" id="finalIdea1" data-save>
+ <label class="field-label" for="finalIdea2">Idea 2</label><input type="text" id="finalIdea2" data-save>
+ <label class="field-label" for="finalIdea3">Idea 3</label><input type="text" id="finalIdea3" data-save>
+ <label class="field-label" for="finalDetails">Examples or supporting details</label><textarea id="finalDetails" class="small" data-save></textarea>
+ <label class="field-label" for="finalPlan">My simple essay plan</label><textarea id="finalPlan" placeholder="Introduction: ...&#10;Main point 1: ...&#10;Main point 2: ...&#10;Main point 3: ...&#10;Conclusion: ..." data-save></textarea>
+ <button class="btn ghost" data-model="finalPlanModel">Show a sample plan</button><div class="model" id="finalPlanModel">Sample title: “Describe the advantages of studying a foreign language.”<br><br>Introduction: introduce the value of learning another language.<br>1. Communication: make friends and communicate with people in other countries.<br>2. Travel and culture: understand other cultures and visit new places.<br>3. Education and career: access new ideas and improve career opportunities.<br>Conclusion: summarize the main advantages.<br><br>This is only one possible plan. Your plan may be different.</div>
+ <div class="nav-actions"><button class="btn secondary prev">← Previous</button><button class="btn primary next">Next task →</button></div>
+</section>
+
+<section class="task-card" data-task="8">
+ <div class="task-head"><div><div class="task-number">Task 9 · Critical thinking</div><h2>Evaluating your plan</h2><div class="task-clock">Suggested time: 8 minutes</div></div><div class="task-meta"><span class="tag">Bloom: Evaluate</span><span class="tag time">8 min</span></div></div>
+ <p>Review your plan. In pairs, take turns to explain how your ideas fit together. Then use this checklist to evaluate your plan.</p>
+ <div class="question"><div class="checklist" id="evalChecklist"></div></div>
+ <div id="evalFeedback" class="feedback"></div>
+ <label class="field-label" for="improvePlan">What would you improve in your plan?</label><textarea id="improvePlan" data-save></textarea>
+ <label class="field-label" for="lessonLearning">What have you learned during this lesson?</label><textarea id="lessonLearning" class="small" data-save></textarea>
+ <div class="nav-actions"><button class="btn secondary prev">← Previous</button><button class="btn primary" id="completeBtn">Complete the worksheet →</button></div>
+</section>
+
+<section class="finish" id="finish">
+ <div class="kicker">Unit 1C · Lesson complete</div>
+ <h2>Well done! You have completed the worksheet.</h2>
+ <p>You have worked through all nine tasks in <strong>90 minutes</strong>.</p>
+ <div class="pills"><span class="pill">9 / 9 tasks</span><span class="pill">Remember</span><span class="pill">Understand</span><span class="pill">Apply</span><span class="pill">Analyse</span><span class="pill">Evaluate</span><span class="pill">Create</span></div>
+ <h3>Final reflection</h3>
+ <label class="field-label" for="reflectLearn">What did I learn?</label><textarea id="reflectLearn" data-save></textarea>
+ <label class="field-label" for="reflectHard">What was the most difficult task?</label><textarea id="reflectHard" class="small" data-save></textarea>
+ <label class="field-label" for="reflectSkill">What skill do I need to practise more?</label><textarea id="reflectSkill" class="small" data-save></textarea>
+ <div class="btn-row"><button class="btn primary" id="reviewBtn">Review my answers</button><button class="btn secondary" id="printBtn">Print / Save as PDF</button><button class="btn ghost" id="exportBtn">Download my answers</button></div>
+ <p class="footer-note">Your answers are saved locally in this browser. Use “Download my answers” to keep a separate copy.</p>
+</section>
+</main>
+</div>
+<script>
+const durations=[5,10,12,10,13,12,8,12,8];
+const titles=["Thinking about your writing","Understanding essay titles","Instruction verbs","Differentiating verbs","Generating ideas","Creating simple plans","Paraphrasing","Creating your own plan","Evaluating your plan"];
+let current=0, remaining=90*60, timerId=null, started=false;
+const $=id=>document.getElementById(id);
+function fmt(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function elapsed(){return 90*60-remaining}
+function taskRemaining(i){let before=durations.slice(0,i).reduce((a,b)=>a+b,0)*60;return durations[i]*60-(elapsed()-before)}
+function updateTimer(){
+ $("totalTimer").textContent=fmt(remaining);
+ const tr=taskRemaining(current);
+ const clock=document.querySelector(`[data-task="${current}"] .task-clock`);
+ if(clock) clock.textContent="Suggested time: "+durations[current]+" minutes · Your task time: "+(tr>=0?fmt(tr):"time reached");
+}
+function startTimer(){if(timerId){clearInterval(timerId);timerId=null;$("timerToggle").textContent="Resume";return}
+ started=true;$("timerToggle").textContent="Pause";
+ timerId=setInterval(()=>{if(remaining>0){remaining--;updateTimer()}else{clearInterval(timerId);timerId=null;$("timerToggle").textContent="Finished"}},1000)}
+function resetTimer(){if(timerId)clearInterval(timerId);timerId=null;remaining=5400;$("timerToggle").textContent="Start";updateTimer()}
+function showTask(i){
+ current=Math.max(0,Math.min(8,i));
+ document.querySelectorAll(".task-card").forEach((el,j)=>el.classList.toggle("active",j===current));
+ $("intro").classList.add("hidden");$("finish").classList.remove("show");
+ document.querySelectorAll("#taskNav button").forEach((b,j)=>b.classList.toggle("active",j===current));
+ updateTimer();window.scrollTo({top:0,behavior:"smooth"});
+}
+function progress(){
+ let done=0;
+ document.querySelectorAll(".task-card").forEach((el,i)=>{if(el.dataset.done==="1")done++});
+ $("progressFill").style.width=(done/9*100)+"%";$("progressText").textContent=done+" of 9 tasks";$("progressPercent").textContent=Math.round(done/9*100)+"%";
+}
+function markDone(i){document.querySelector(`[data-task="${i}"]`).dataset.done="1";progress()}
+function feedback(el,ok,msg){el.className="feedback show "+(ok?"correct":"incorrect");el.textContent=(ok?"Correct. ":"Not quite. ")+msg}
+function showModel(id){$(id).classList.toggle("show")}
+function saveValue(el){if(!el.id)return;try{localStorage.setItem("unit1c_"+el.id,el.value)}catch(e){}}
+function loadValues(){document.querySelectorAll("[data-save]").forEach(el=>{try{let v=localStorage.getItem("unit1c_"+el.id);if(v!==null)el.value=v}catch(e){}})}
+function setupAutoSave(){document.querySelectorAll("[data-save]").forEach(el=>el.addEventListener("input",()=>saveValue(el)))}
+function buildSelfAssessment(){
+ const skills=["Understanding writing tasks","Planning","Creating ideas","Writing introductions","Organizing and linking ideas","Evaluating ideas","Paraphrasing (rewriting using different words)","Summarizing (stating the main points briefly)","Thinking critically","Finding different sources of information"];
+ $("selfAssessRows").innerHTML=skills.map((s,i)=>`<tr><td>${i+1}. ${s}</td><td><select data-save id="self_${i}"><option value="">Choose...</option>${["Very good","Good","OK","Not good","Don't know"].map(x=>`<option>${x}</option>`).join("")}</select></td></tr>`).join("");
+ $("improveSkills").innerHTML=skills.map((s,i)=>`<label class="checkline"><input type="checkbox" class="improveSkill" value="${s}"> ${s}</label>`).join("");
+ document.querySelectorAll(".improveSkill").forEach((c,i)=>{c.checked=localStorage.getItem("unit1c_improve_"+i)==="1";c.addEventListener("change",()=>{let chosen=[...document.querySelectorAll(".improveSkill:checked")];if(chosen.length>3){c.checked=false;alert("Please choose no more than three skills.");return}localStorage.setItem("unit1c_improve_"+i,c.checked?"1":"0")});});
+}
+const task2data=[
+ ["Does “Outline” mean:",["Make a list and give some details about the benefits.","Make a list and give your opinion about the benefits."],0,"Outline asks you to communicate the main points in order, without considerable detail."],
+ ["Does the task refer to:",["All the benefits of university education.","Only some of the benefits of university education."],0,"The title refers to the main benefits, not just selected examples."],
+ ["Does it ask about:",["The positive and negative things about education.","Only the positive benefits."],1,"The word “benefits” refers to positive points."],
+ ["Does it refer to:",["Education in general.","University education in particular."],1,"The title specifically says “university education”."],
+ ["Does it refer to:",["The past.","The present / modern world."],1,"The phrase “in the modern world” sets the focus in the present."]
+];
+function buildTask2(){
+ $("task2quiz").innerHTML=task2data.map((q,i)=>`<div class="question"><strong class="qtitle">${i+1}. ${q[0]}</strong><div class="options">${q[1].map((a,j)=>`<label class="option"><input type="radio" name="t2_${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${a}</label>`).join("")}</div><div class="feedback" id="t2f_${i}"></div></div>`).join("");
+ task2data.forEach((q,i)=>document.querySelectorAll(`[name="t2_${i}"]`).forEach(r=>r.addEventListener("change",()=>feedback($("t2f_"+i),Number(r.value)===q[2]," "+q[1][q[2]]+" "+q[3]))));
+}
+const verbs=[
+ ["Outline","Communicate the main points in order, without considerable detail."],
+ ["Discuss","Examine or explain an idea in detail, giving explanations, examples or reasons."],
+ ["Explore","Look at concepts, research or information to see what you can find or to prove an idea."],
+ ["Compare and contrast","Put ideas or information side by side and look at similarities and differences."],
+ ["Explain","Give full information about something so that it is clear."],
+ ["Classify","Organize information into groups according to common or different features."],
+ ["Examine","Look closely, give arguments for and against, and state a conclusion."],
+ ["Summarize","Give only the main points of a concept, idea or principle."]
+];
+function buildVerbs(){
+ const opts=verbs.map(v=>v[1]);
+ $("verbMatch").innerHTML=verbs.map((v,i)=>`<div class="question match-grid"><div class="term">${v[0]}</div><div><select id="verb_${i}"><option value="">Choose a meaning...</option>${opts.map((o,j)=>`<option value="${j}">${o}</option>`).join("")}</select><div class="feedback" id="verbF_${i}"></div></div></div>`).join("");
+ verbs.forEach((v,i)=>$("verb_"+i).addEventListener("change",e=>feedback($("verbF_"+i),Number(e.target.value)===i,"The correct meaning is: "+v[1])));
+}
+const pairs=[
+ {title:"Summarize / Describe",prompt:"The consequences of technology for students’ learning styles.",q:"Which statement best explains the difference?",opts:["Summarize gives only the main points; Describe gives fuller information about the subject.","Summarize asks for arguments for and against; Describe asks for a conclusion."],ans:0,why:"Summarize focuses on the main points, while Describe gives fuller information about the subject."},
+ {title:"Explore / Classify",prompt:"The different factors which influence young people’s choice of university.",q:"Which statement best explains the difference?",opts:["Explore investigates ideas or information; Classify organizes items into groups by shared features.","Explore lists only the main points; Classify gives a personal opinion."],ans:0,why:"Explore asks you to investigate. Classify asks you to organize factors into groups."},
+ {title:"Compare / Examine",prompt:"The types of business course taught at universities in your country and the UK.",q:"Which statement best explains the difference?",opts:["Compare looks at similarities and differences; Examine looks closely and develops a conclusion.","Compare gives only the main points; Examine puts information into groups."],ans:0,why:"Compare focuses on similarities and differences. Examine requires close analysis and a conclusion."},
+ {title:"Explain / Discuss",prompt:"The various aspects of health provision in your home country.",q:"Which statement best explains the difference?",opts:["Explain makes something clear with full information; Discuss examines it in detail with reasons and examples.","Explain gives only the main points; Discuss puts information into groups."],ans:0,why:"Explain aims to make the subject clear. Discuss requires a detailed examination supported by reasons and examples."}
+];
+function buildPairs(){
+ $("pairQuiz").innerHTML=pairs.map((p,i)=>`<div class="question"><strong>${i+1}. ${p.title}</strong><p><em>${p.prompt}</em></p><p>${p.q}</p><div class="options">${p.opts.map((o,j)=>`<label class="option"><input type="radio" name="pair_${i}" value="${j}">${o}</label>`).join("")}</div><div class="feedback" id="pairF_${i}"></div><label class="field-label" for="pairExplain_${i}">Explain the difference in your own words.</label><textarea class="small" id="pairExplain_${i}" data-save></textarea></div>`).join("");
+ pairs.forEach((p,i)=>document.querySelectorAll(`[name="pair_${i}"]`).forEach(r=>r.addEventListener("change",()=>feedback($("pairF_"+i),Number(r.value)===p.ans,p.why))));
+}
+function setupMethod(){document.querySelectorAll('[name="ideaMethod"]').forEach(r=>r.addEventListener("change",()=>{let fb=$("methodFeedback");fb.className="feedback show neutral";fb.textContent="Good choice. The best method depends on your purpose. You can use more than one method to develop your ideas."}))}
+const planTitles=["Summarize the benefits of being able to use a computer.","Outline the factors which make young people choose a particular career.","Describe the disadvantages of not having access to the internet."];
+const planCorrect=[2,0,1];
+function buildPlanMatch(){
+ $("planMatch").innerHTML=planTitles.map((t,i)=>`<div class="question"><strong>${i+1}. ${t}</strong><select id="planMatch_${i}"><option value="">Choose a plan...</option><option value="0">Plan A</option><option value="1">Plan B</option><option value="2">Plan C</option></select><div class="feedback" id="planMatchF_${i}"></div></div>`).join("");
+ planTitles.forEach((t,i)=>$("planMatch_"+i).addEventListener("change",e=>feedback($("planMatchF_"+i),Number(e.target.value)===planCorrect[i],"Correct match: Plan "+String.fromCharCode(65+planCorrect[i])+".")));
+}
+const phrases=[
+ ["the wishes of your mother and father","your parents’ wishes / what your parents want"],
+ ["possible future income","potential earnings / money you may earn in the future"],
+ ["peer pressure","influence from people of the same age / pressure from friends"],
+ ["being isolated","being cut off from other people / feeling separated"],
+ ["availability of information","access to information / information that is available"],
+ ["linked to the online community","connected to an online community"],
+ ["limited potential","restricted possibilities / limited opportunities"],
+ ["higher cost of goods and services","more expensive goods and services / increased prices"],
+ ["speed up everyday tasks","make daily tasks quicker / complete everyday tasks faster"]
+];
+function buildParaphrases(){
+ $("paraphraseItems").innerHTML=phrases.map((p,i)=>`<div class="question"><strong>${i+1}. ${p[0]}</strong><label class="field-label" for="para_${i}">Your paraphrase</label><input type="text" id="para_${i}" data-save placeholder="Write the phrase in different words..."><button class="btn ghost" style="margin-top:8px" data-model="paraModel_${i}">Show an example</button><div class="model" id="paraModel_${i}">Possible paraphrase: ${p[1]}. Other accurate alternatives are also acceptable.</div></div>`).join("");
+}
+function buildEvaluation(){
+ const qs=["Is the plan simple?","Is it well-organized?","Are the ideas clear?","Do the ideas fit well together?","Can you use the plan to explain your ideas?"];
+ $("evalChecklist").innerHTML=qs.map((q,i)=>`<div><strong>${q}</strong><div class="options" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="option"><input type="radio" name="eval_${i}" value="yes"> Yes</label><label class="option"><input type="radio" name="eval_${i}" value="no"> No</label></div></div>`).join("");
+ document.querySelectorAll('[name^="eval_"]').forEach(r=>r.addEventListener("change",updateEval));
+}
+function updateEval(){
+ let vals=[0,1,2,3,4].map(i=>document.querySelector(`[name="eval_${i}"]:checked`)?.value);
+ if(vals.every(Boolean)){
+ let no=vals.filter(x=>x==="no").length;
+ $("evalFeedback").className="feedback show "+(no===0?"correct":"neutral");
+ $("evalFeedback").textContent=no===0?"Your plan meets all five checklist points. Keep it clear and use it to guide your writing.":"You identified "+no+" point(s) to improve. Review the relevant part of your plan: simplify it, reorganize the ideas, make each point clearer, or check that every idea answers the essay title.";
+ }
+}
+function complete(){
+ markDone(8);document.querySelectorAll(".task-card").forEach(el=>el.classList.remove("active"));
+ $("finish").classList.add("show");$("intro").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});
+}
+function exportAnswers(){
+ let lines=["Oxford EAP B2 — Unit 1C: Writing: Starting the Process",""];
+ document.querySelectorAll("input,textarea,select").forEach(el=>{
+  if(!el.id||el.type==="radio"||el.type==="checkbox")return;
+  if(el.value)lines.push(el.id+": "+el.value);
+ });
+ document.querySelectorAll(".improveSkill:checked").forEach(el=>lines.push("Skill to improve: "+el.value));
+ const blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="Unit_1C_worksheet_answers.txt";a.click();URL.revokeObjectURL(url);
+}
+document.querySelectorAll("#taskNav button").forEach(b=>b.addEventListener("click",()=>showTask(Number(b.dataset.go))));
+document.querySelectorAll(".next").forEach(b=>b.addEventListener("click",()=>{markDone(current);if(current<8)showTask(current+1)}));
+document.querySelectorAll(".prev").forEach(b=>b.addEventListener("click",()=>showTask(current-1)));
+$("beginBtn").addEventListener("click",()=>{showTask(0);if(!started)startTimer()});
+$("timerToggle").addEventListener("click",startTimer);$("timerReset").addEventListener("click",resetTimer);
+$("completeBtn").addEventListener("click",complete);
+$("reviewBtn").addEventListener("click",()=>showTask(0));
+$("printBtn").addEventListener("click",()=>window.print());$("exportBtn").addEventListener("click",exportAnswers);
+document.querySelectorAll("[data-model]").forEach(b=>b.addEventListener("click",()=>showModel(b.dataset.model)));
+buildSelfAssessment();buildTask2();buildVerbs();buildPairs();setupMethod();buildPlanMatch();buildParaphrases();buildEvaluation();loadValues();setupAutoSave();updateTimer();progress();
+</script>
+</body>
+</html>
