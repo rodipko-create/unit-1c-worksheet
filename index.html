@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Oxford EAP B2 | Unit 1C — Starting the Process</title>
+<meta name="worksheet-version" content="immediate-feedback-v2">
 <style>
 :root{
   --ink:#1d2935;--muted:#647382;--teal:#168f91;--teal-dark:#0d7074;
@@ -232,7 +233,7 @@ th{background:#f1f7f7;color:#33515b;font-size:12px}
   <label class="option"><input type="radio" name="ideaMethod" value="Using text-based sources"> Using text-based sources</label>
   <label class="option"><input type="radio" name="ideaMethod" value="Using visual information"> Using visual information</label>
  </div>
- <div class="feedback" id="methodFeedback"></div>
+ <div class="feedback" id="methodFeedback" aria-live="polite"></div>
  <div class="wordbank"><span class="word">culture</span><span class="word">other countries</span><span class="word">job</span><span class="word">friends</span><span class="word">travel</span><span class="word">career</span><span class="word">new ideas</span><span class="word">new places</span><span class="word">education for life</span></div>
  <label class="field-label" for="foreignIdeas">Write at least five ideas about the advantages of studying a foreign language.</label><textarea id="foreignIdeas" data-save placeholder="1. It can help people...&#10;2. ..."></textarea>
  <h3>Practice 2: Travelling abroad</h3>
@@ -253,6 +254,7 @@ th{background:#f1f7f7;color:#33515b;font-size:12px}
   <label class="option"><input type="radio" name="ownPlanTitle" value="Discuss the advantages and disadvantages of private education versus state-funded education."> Discuss the advantages and disadvantages of private education versus state-funded education.</label>
   <label class="option"><input type="radio" name="ownPlanTitle" value="Outline the role of technology in the education of pre-school age children."> Outline the role of technology in the education of pre-school age children.</label>
  </div>
+ <div class="feedback" id="ownPlanTitleFeedback" aria-live="polite"></div>
  <label class="field-label" for="planIdea1">Main idea 1</label><input type="text" id="planIdea1" data-save>
  <label class="field-label" for="planIdea2">Main idea 2</label><input type="text" id="planIdea2" data-save>
  <label class="field-label" for="planIdea3">Main idea 3</label><input type="text" id="planIdea3" data-save>
@@ -353,7 +355,7 @@ function progress(){
  $("progressFill").style.width=(done/9*100)+"%";$("progressText").textContent=done+" of 9 tasks";$("progressPercent").textContent=Math.round(done/9*100)+"%";
 }
 function markDone(i){document.querySelector(`[data-task="${i}"]`).dataset.done="1";progress()}
-function feedback(el,ok,msg){el.className="feedback show "+(ok?"correct":"incorrect");el.textContent=(ok?"Correct. ":"Not quite. ")+msg}
+function feedback(el,ok,msg,answerText=""){el.className="feedback show "+(ok?"correct":"incorrect");el.textContent=(ok?"Correct! ":"Not quite. ")+(answerText?"Correct answer: "+answerText+". ":"")+msg;}
 function showModel(id){$(id).classList.toggle("show")}
 function saveValue(el){if(!el.id)return;try{localStorage.setItem("unit1c_"+el.id,el.value)}catch(e){}}
 function loadValues(){document.querySelectorAll("[data-save]").forEach(el=>{try{let v=localStorage.getItem("unit1c_"+el.id);if(v!==null)el.value=v}catch(e){}})}
@@ -373,7 +375,7 @@ const task2data=[
 ];
 function buildTask2(){
  $("task2quiz").innerHTML=task2data.map((q,i)=>`<div class="question"><strong class="qtitle">${i+1}. ${q[0]}</strong><div class="options">${q[1].map((a,j)=>`<label class="option"><input type="radio" name="t2_${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${a}</label>`).join("")}</div><div class="feedback" id="t2f_${i}"></div></div>`).join("");
- task2data.forEach((q,i)=>document.querySelectorAll(`[name="t2_${i}"]`).forEach(r=>r.addEventListener("change",()=>feedback($("t2f_"+i),Number(r.value)===q[2]," "+q[1][q[2]]+" "+q[3]))));
+ task2data.forEach((q,i)=>document.querySelectorAll(`[name="t2_${i}"]`).forEach(r=>r.addEventListener("change",()=>feedback($("t2f_"+i),Number(r.value)===q[2],q[3],q[1][q[2]]))));
 }
 const verbs=[
  ["Outline","Communicate the main points in order, without considerable detail."],
@@ -388,7 +390,7 @@ const verbs=[
 function buildVerbs(){
  const opts=verbs.map(v=>v[1]);
  $("verbMatch").innerHTML=verbs.map((v,i)=>`<div class="question match-grid"><div class="term">${v[0]}</div><div><select id="verb_${i}"><option value="">Choose a meaning...</option>${opts.map((o,j)=>`<option value="${j}">${o}</option>`).join("")}</select><div class="feedback" id="verbF_${i}"></div></div></div>`).join("");
- verbs.forEach((v,i)=>$("verb_"+i).addEventListener("change",e=>feedback($("verbF_"+i),Number(e.target.value)===i,"The correct meaning is: "+v[1])));
+ verbs.forEach((v,i)=>$("verb_"+i).addEventListener("change",e=>feedback($("verbF_"+i),Number(e.target.value)===i,"This is what the instruction verb asks you to do.",v[1])));
 }
 const pairs=[
  {title:"Summarize / Describe",prompt:"The consequences of technology for students’ learning styles.",q:"Which statement best explains the difference?",opts:["Summarize gives only the main points; Describe gives fuller information about the subject.","Summarize asks for arguments for and against; Describe asks for a conclusion."],ans:0,why:"Summarize focuses on the main points, while Describe gives fuller information about the subject."},
@@ -398,14 +400,23 @@ const pairs=[
 ];
 function buildPairs(){
  $("pairQuiz").innerHTML=pairs.map((p,i)=>`<div class="question"><strong>${i+1}. ${p.title}</strong><p><em>${p.prompt}</em></p><p>${p.q}</p><div class="options">${p.opts.map((o,j)=>`<label class="option"><input type="radio" name="pair_${i}" value="${j}">${o}</label>`).join("")}</div><div class="feedback" id="pairF_${i}"></div><label class="field-label" for="pairExplain_${i}">Explain the difference in your own words.</label><textarea class="small" id="pairExplain_${i}" data-save></textarea></div>`).join("");
- pairs.forEach((p,i)=>document.querySelectorAll(`[name="pair_${i}"]`).forEach(r=>r.addEventListener("change",()=>feedback($("pairF_"+i),Number(r.value)===p.ans,p.why))));
+ pairs.forEach((p,i)=>document.querySelectorAll(`[name="pair_${i}"]`).forEach(r=>r.addEventListener("change",()=>feedback($("pairF_"+i),Number(r.value)===p.ans,p.why,p.opts[p.ans]))));
 }
-function setupMethod(){document.querySelectorAll('[name="ideaMethod"]').forEach(r=>r.addEventListener("change",()=>{let fb=$("methodFeedback");fb.className="feedback show neutral";fb.textContent="Good choice. The best method depends on your purpose. You can use more than one method to develop your ideas."}))}
+function setupMethod(){
+ document.querySelectorAll('[name="ideaMethod"]').forEach(r=>r.addEventListener("change",()=>{
+  let fb=$("methodFeedback");fb.className="feedback show neutral";
+  fb.textContent="There is no single correct answer: all four methods are suitable. You selected "+r.value+". A useful first step for this title is brainstorming because it helps you collect a wide range of possible advantages before choosing the strongest ideas. You can then use key words, sources or visual information to develop them.";
+ }));
+ document.querySelectorAll('[name="ownPlanTitle"]').forEach(r=>r.addEventListener("change",()=>{
+  let fb=$("ownPlanTitleFeedback");fb.className="feedback show neutral";
+  fb.textContent="This is a choice of writing topic, so there is no one correct option. For the title you selected, make sure all three ideas answer its exact instruction: “Discuss” needs advantages and disadvantages with supporting reasons; “Outline” needs the main points in a clear order without too much detail.";
+ }));
+}
 const planTitles=["Summarize the benefits of being able to use a computer.","Outline the factors which make young people choose a particular career.","Describe the disadvantages of not having access to the internet."];
 const planCorrect=[2,0,1];
 function buildPlanMatch(){
  $("planMatch").innerHTML=planTitles.map((t,i)=>`<div class="question"><strong>${i+1}. ${t}</strong><select id="planMatch_${i}"><option value="">Choose a plan...</option><option value="0">Plan A</option><option value="1">Plan B</option><option value="2">Plan C</option></select><div class="feedback" id="planMatchF_${i}"></div></div>`).join("");
- planTitles.forEach((t,i)=>$("planMatch_"+i).addEventListener("change",e=>feedback($("planMatchF_"+i),Number(e.target.value)===planCorrect[i],"Correct match: Plan "+String.fromCharCode(65+planCorrect[i])+".")));
+ planTitles.forEach((t,i)=>$("planMatch_"+i).addEventListener("change",e=>feedback($("planMatchF_"+i),Number(e.target.value)===planCorrect[i],"This plan matches the key ideas in the essay title.","Plan "+String.fromCharCode(65+planCorrect[i]))));
 }
 const phrases=[
  ["the wishes of your mother and father","your parents’ wishes / what your parents want"],
@@ -423,15 +434,20 @@ function buildParaphrases(){
 }
 function buildEvaluation(){
  const qs=["Is the plan simple?","Is it well-organized?","Are the ideas clear?","Do the ideas fit well together?","Can you use the plan to explain your ideas?"];
- $("evalChecklist").innerHTML=qs.map((q,i)=>`<div><strong>${q}</strong><div class="options" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="option"><input type="radio" name="eval_${i}" value="yes"> Yes</label><label class="option"><input type="radio" name="eval_${i}" value="no"> No</label></div></div>`).join("");
- document.querySelectorAll('[name^="eval_"]').forEach(r=>r.addEventListener("change",updateEval));
+ $("evalChecklist").innerHTML=qs.map((q,i)=>`<div><strong>${q}</strong><div class="options" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="option"><input type="radio" name="eval_${i}" value="yes"> Yes</label><label class="option"><input type="radio" name="eval_${i}" value="no"> No</label></div><div class="feedback" id="evalItemF_${i}" aria-live="polite"></div></div>`).join("");
+ document.querySelectorAll('[name^="eval_"]').forEach(r=>r.addEventListener("change",()=>{
+  const i=Number(r.name.split("_")[1]);
+  const fb=$("evalItemF_"+i);fb.className="feedback show neutral";
+  fb.textContent=r.value==="yes"?"Good. Check that your plan really meets this point: the ideas should be relevant, clear and easy to follow.":"This is a point to improve. Revise your plan so it meets this criterion before you start writing.";
+  updateEval();
+ }));
 }
 function updateEval(){
  let vals=[0,1,2,3,4].map(i=>document.querySelector(`[name="eval_${i}"]:checked`)?.value);
  if(vals.every(Boolean)){
  let no=vals.filter(x=>x==="no").length;
  $("evalFeedback").className="feedback show "+(no===0?"correct":"neutral");
- $("evalFeedback").textContent=no===0?"Your plan meets all five checklist points. Keep it clear and use it to guide your writing.":"You identified "+no+" point(s) to improve. Review the relevant part of your plan: simplify it, reorganize the ideas, make each point clearer, or check that every idea answers the essay title.";
+ $("evalFeedback").textContent=no===0?"Your plan meets all five checklist points. Keep it clear and use it to guide your writing.":"You marked "+no+" point(s) for improvement. Revise those parts: simplify the plan, reorganize the ideas, make each point clearer, or check that every idea answers the essay title.";
  }
 }
 function complete(){
